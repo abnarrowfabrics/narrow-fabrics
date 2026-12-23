@@ -10,7 +10,11 @@ export default function HeroMedia() {
       const timer = setTimeout(() => setActive(0), 5000);
       return () => clearTimeout(timer);
     }
-    videoRef.current?.play();
+    const video = videoRef.current;
+    if (!video) return;
+    // React doesn't render `muted` into SSR HTML, so mobile browsers block autoplay as unmuted.
+    video.muted = true;
+    video.play().catch(() => {});
   }, [active]);
 
   return (
